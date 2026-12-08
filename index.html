@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>مقياس كوبر سميث لتقدير الذات</title>
+<style>
+:root{--bg:#F8FAFC;--sub:#F1F5F9;--bd:#E2E8F0;--bd2:#CBD5E1;--p:#0F4C5C;--pl:#EBF4F6;--pb:#C4DFE6;--tx:#0F172A;--tb:#334155;--mut:#64748B;--sn:#15803D;--snb:#F0FDF4;--snbd:#BBF7D0;--sm:#B45309;--smb:#FFFBEB;--smbd:#FDE68A;--sv:#B91C1C;--svb:#FEF2F2;--svbd:#FECACA}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',Arial,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+input,select,textarea{font-family:inherit;font-size:16px}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+.strip{background:var(--pl);border-bottom:1px solid var(--pb);padding:6px 14px;text-align:center;font-size:13px;font-weight:700;color:var(--p)}
+.hdr{background:#fff;border-bottom:1px solid var(--bd)}
+.hdr-in{max-width:840px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.badge{width:48px;height:44px;border-radius:10px;background:var(--p);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;flex-shrink:0}
+.bt{font-size:15px;font-weight:700}.bc{font-size:12px;font-weight:700;color:var(--p)}
+.sbtn{min-height:44px;padding:6px 12px;border-radius:10px;background:var(--sub);border:1px solid var(--bd);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.cnt{background:var(--p);color:#fff;padding:0 7px;border-radius:99px;font-size:11px}
+.steps{max-width:840px;margin:12px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.step{min-height:44px;border-radius:10px;border:1px solid var(--bd);background:#fff;font-size:13px;font-weight:700;color:var(--mut)}
+.step.on{background:var(--p);border-color:var(--p);color:#fff}.step.done{border-color:var(--pb);color:var(--p);background:var(--pl)}
+.wrap{max-width:840px;width:100%;margin:0 auto;padding:12px 16px 40px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+h2{font-size:16px;color:var(--p);margin-bottom:10px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label.l{display:block;font-size:13px;color:var(--mut);font-weight:700;margin-bottom:4px}
+input.f,textarea.f{width:100%;padding:10px;border:1px solid var(--bd2);border-radius:10px;background:#fff;color:var(--tx)}
+textarea.f{line-height:1.9;font-size:14px;resize:vertical}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--bd2);background:#fff;font-size:14px;font-weight:700;color:var(--tb)}
+.chip.on{background:var(--p);border-color:var(--p);color:#fff}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.bp{background:var(--p);color:#fff}.bp:disabled{opacity:.4}
+.bo{background:#fff;color:var(--p);border:1px solid var(--p)}
+.bg{background:#fff;color:var(--mut);border:1px solid var(--bd2)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;justify-content:space-between}
+.note{background:var(--pl);border:1px solid var(--pb);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--tb);margin-top:10px}
+.warn{background:var(--smb);border-color:var(--smbd);color:var(--sm)}
+.prog{height:8px;background:var(--bd);border-radius:99px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:var(--p)}
+.num{font-size:12px;color:var(--mut);font-weight:700}
+.qtext{font-size:18px;font-weight:700;line-height:1.8;margin:12px 0 16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.op{min-height:64px;border-radius:12px;border:1px solid var(--bd2);background:#fff;font-size:16px;font-weight:700;color:var(--tb)}
+.op.on{background:var(--p);border-color:var(--p);color:#fff}
+.grid25{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.gi{width:36px;height:36px;border-radius:8px;border:1px solid var(--bd2);background:#fff;font-size:12px;font-weight:700;color:var(--tb)}
+.gi.ans{background:var(--pl);border-color:var(--pb);color:var(--p)}.gi.cur{outline:2px solid var(--p)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--p);color:#fff;padding:8px;font-weight:700;text-align:center}
+td{border-bottom:1px solid var(--bd);padding:7px 8px;text-align:center}td.t{text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kpi{background:var(--pl);border:1px solid var(--pb);border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:20px;color:var(--p)}.kpi span{font-size:12px;color:var(--mut)}
+.lvl{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid}
+.lvl.sv{background:var(--svb);color:var(--sv);border-color:var(--svbd)}
+.lvl.sm{background:var(--smb);color:var(--sm);border-color:var(--smbd)}
+.lvl.sn{background:var(--snb);color:var(--sn);border-color:var(--snbd)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--tx);color:#fff;padding:10px 16px;border-radius:10px;font-size:13.5px;font-weight:700;z-index:60;display:none}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.modal-in{background:#fff;width:100%;max-width:520px;max-height:80vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
+.saved{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+.hidden{display:none!important}
+.rpt-head{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--p);padding-bottom:10px;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.rpt-title{font-size:18px;font-weight:800;color:var(--p)}
+.rpt-sub{font-size:12px;color:var(--mut)}
+.sig{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:13px;flex-wrap:wrap}
+.sig div{border-top:1px solid var(--tx);padding-top:4px;min-width:150px;text-align:center}
+.foot{margin-top:14px;padding-top:6px;border-top:1px solid var(--bd);font-size:11px;color:var(--mut);text-align:center}
+@media (max-width:520px){.qtext{font-size:16px}.op{min-height:56px;font-size:15px}}
+@page{size:A4;margin:12mm}
+@media print{
+ body{background:#fff}.no-print{display:none!important}
+ .card{border:1px solid #bbb;break-inside:avoid;margin-bottom:8px;padding:10px}
+ th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .bar-seg,.marker,.lvl{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .wrap{padding:0;max-width:none}
+ table{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="strip no-print">مقياس كوبر سميث لتقدير الذات • 25 عبارة • من 16 سنة فأكثر</div>
+<header class="hdr no-print"><div class="hdr-in">
+ <div class="brand"><div class="badge">CSI</div><div><div class="bt">مقياس كوبر سميث لتقدير الذات</div><div class="bc">تنطبق / لا تنطبق • الدرجة من 100</div></div></div>
+ <button class="sbtn" onclick="openSaved()">الحالات المحفوظة <span class="cnt" id="savedCount">0</span></button>
+</div></header>
+<div class="steps no-print" id="steps"></div>
+<main class="wrap" id="main"></main>
+<div class="toast" id="toast"></div>
+<div class="modal hidden" id="savedModal" onclick="if(event.target===this)closeSaved()"><div class="modal-in">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2>الحالات المحفوظة</h2><button class="sbtn" onclick="closeSaved()">إغلاق</button></div>
+ <div id="savedList"></div>
+</div></div>
+
+<script>
+const KEY='coopersmith_cases_v1';
+const ITEMS=[
+"لا تضايقني الأشياء عادة","أجد من الصعب علي أن أتحدث أمام مجموعة من الناس","أود لو أستطيع أن أغير أشياء في نفسي","لا أجد صعوبة في اتخاذ قراراتي بنفسي","يسعد الآخرون بوجودهم معي","أتضايق بسرعة في المنزل","أحتاج وقتا طويلا كي أعتاد على الأشياء الجديدة","أنا محبوب بين الأشخاص من نفس سني","تراعي عائلتي مشاعري عادة","أستسلم بسهولة","تتوقع عائلتي من الكثير","من الصعب جدا أن أضل كما أنا","تختلط الأشياء كلها في حياتي","يتبع الناس أفكاري عادة","لا أقدر نفسي حق قدرها","أود كثيرا لو أترك المنزل","أشعر بالضيق من عملي غالبا","مظهري ليس وجيها مثل معظم الناس","إذا كان لدي شيء أريد أن أقوله فإنني أقوله","تفهمني عائلتي","معظم الناس محبوبون أكثر مني","أشعر عادة كما لو كانت عائلتي تدفعني لعمل الأشياء","لا ألقى التشجيع عادة فيما أقوم به من الأعمال","أرغب كثيرا أن أكون شخصا آخر","لا يمكن للآخرين الاعتماد علي"
+];
+// Positive (تنطبق = صحيح): 1,4,5,8,9,14,19,20   |  Negative (لا تنطبق = صحيح): the rest
+const POS=[1,4,5,8,9,14,19,20];
+const isPos=id=>POS.includes(id);
+const LEVELS=[
+ {min:0,max:39.99,l:'منخفضة',c:'sv',t:'تشير الدرجة إلى مستوى منخفض من تقدير الذات، وقد يعكس شعوراً بعدم الرضا عن الذات أو بالنقص في بعض الجوانب، ويستحسن تعزيز الثقة بالنفس ومتابعة الحالة.',r:['تعزيز مواطن القوة لدى الفرد وتسجيل الإنجازات الصغيرة بشكل منتظم.','تدريب مهارات التوكيد الذاتي والتعبير عن الرأي بثقة.','متابعة الحالة من قبل أخصائي نفسي إذا استمر المستوى المنخفض.']},
+ {min:40,max:59.99,l:'متوسطة',c:'sm',t:'تشير الدرجة إلى مستوى متوسط من تقدير الذات، مع وجود جوانب قوة واضحة وجوانب أخرى تحتاج إلى تعزيز.',r:['تعزيز الجوانب الإيجابية في شخصية الفرد.','العمل على الجوانب الأقل درجة في العبارات المحددة.','متابعة دورية لقياس التغير في تقدير الذات.']},
+ {min:60,max:100,l:'مرتفعة',c:'sn',t:'تشير الدرجة إلى مستوى مرتفع من تقدير الذات، وقد يعكس شعوراً بالكفاءة والرضا عن الذات وتقبل النفس.',r:['المحافظة على الاتجاهات الإيجابية نحو الذات.','توظيف الثقة بالنفس في المواقف الاجتماعية والدراسية والمهنية.','متابعة دورية للحفاظ على المستوى الحالي.']}
+];
+function levelOf(s){return LEVELS.find(x=>s>=x.min&&s<=x.max)||(s<0?LEVELS[0]:LEVELS[2]);}
+const S={step:1,idx:0,info:{name:'',dob:'',date:today(),gender:'',examiner:'',method:'فردي',place:''},ans:{},txt:{d:'',r:''},edited:false};
+function today(){return new Date().toISOString().slice(0,10);}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const answered=()=>Object.keys(S.ans).length;
+function correct(id){const a=S.ans[id];if(a===undefined)return null;return isPos(id)?(a===1?1:0):(a===0?1:0);}
+function rawCorrect(){let c=0;for(let i=1;i<=25;i++){if(correct(i)===1)c++;}return c;}
+function score(){return rawCorrect()*4;}
+function ageYears(){if(!S.info.dob||!S.info.date)return null;return (new Date(S.info.date)-new Date(S.info.dob))/(365.25*864e5);}
+function ageTxt(){const a=ageYears();if(a===null||a<0)return'';const m=Math.floor(a*12);return `${Math.floor(m/12)} سنة و${m%12} شهر`;}
+
+function renderSteps(){
+ $('steps').innerHTML=['1. البيانات','2. العبارات','3. التقرير'].map((t,i)=>`<button class="step ${S.step===i+1?'on':S.step>i+1?'done':''}" onclick="goStep(${i+1})">${t}</button>`).join('');
+ $('savedCount').textContent=getCases().length;
+}
+function goStep(n){if(n===3&&answered()<25){toast('أجب على جميع العبارات (25) أولاً');return;}S.step=n;render();window.scrollTo(0,0);}
+function render(){renderSteps();$('main').innerHTML=S.step===1?viewInfo():S.step===2?viewItems():viewReport();}
+function chips(key,opts){return `<div class="chips">${opts.map(o=>`<button class="chip ${S.info[key]===o?'on':''}" onclick="S.info['${key}']='${o}';render()">${o}</button>`).join('')}</div>`;}
+
+function viewInfo(){
+ const a=ageYears(),warn=a!==null&&a<16;
+ return `<section class="card">
+  <h2>بيانات الحالة</h2>
+  <div class="g">
+   <div><label class="l">الاسم</label><input class="f" value="${esc(S.info.name)}" oninput="S.info.name=this.value"></div>
+   <div><label class="l">تاريخ الميلاد</label><input class="f" type="date" value="${S.info.dob}" onchange="S.info.dob=this.value;render()"></div>
+   <div><label class="l">تاريخ التطبيق</label><input class="f" type="date" value="${S.info.date}" onchange="S.info.date=this.value;render()"></div>
+   <div><label class="l">العمر</label><input class="f" disabled value="${ageTxt()||'أدخل التواريخ'}"></div>
+   <div><label class="l">اسم الفاحص</label><input class="f" value="${esc(S.info.examiner)}" oninput="S.info.examiner=this.value"></div>
+   <div><label class="l">مكان التطبيق</label><input class="f" value="${esc(S.info.place)}" oninput="S.info.place=this.value"></div>
+  </div>
+  <div style="margin-top:12px"><label class="l">الجنس</label>${chips('gender',['ذكر','أنثى'])}</div>
+  <div style="margin-top:12px"><label class="l">طريقة التطبيق</label>${chips('method',['فردي','جماعي'])}</div>
+  ${warn?'<div class="note warn">تنبيه: المقياس مخصص للأفراد من 16 سنة فأكثر، والعمر الحالي أقل من ذلك.</div>':''}
+  <div class="card" style="background:var(--pl);border-color:var(--pb);margin-top:12px">
+   <h2>تفاصيل المقياس</h2>
+   <ul style="padding-right:18px;font-size:13.5px;color:var(--tb)">
+    <li><b>الاسم:</b> مقياس كوبر سميث لتقدير الذات.</li>
+    <li><b>الهدف:</b> معرفة مستوى تقدير الذات لدى كل فرد، أي كيف يرى الفرد نفسه ويقيّم ذاته.</li>
+    <li><b>الفئة المستهدفة:</b> الأفراد الذين تبلغ أعمارهم من 16 سنة فأكثر.</li>
+    <li><b>عدد العبارات:</b> 25 عبارة، منها 8 موجبة و17 سالبة.</li>
+    <li><b>طريقة الإجابة:</b> يضع الفرد علامة (×) داخل المربع الذي يحمل كلمة (تنطبق) إذا كانت العبارة تصف ما يشعر به، أو داخل المربع الذي يحمل كلمة (لا تنطبق) إذا كانت لا تصفه. لا توجد إجابات صحيحة أو خاطئة، وإنما الإجابة الصحيحة هي التي تعبر عن الشعور الحقيقي للفرد.</li>
+    <li><b>طريقة التطبيق:</b> فردي أو جماعي، ويستغرق التطبيق نحو عشر دقائق أو أكثر قليلاً حسب الفرد. ويجب على الفاحص أن يتجنب استخدام حكمه على تقدير الذات أو مفهومه عند تطبيق المقياس، وأن يوضح التعليمات بوضوح.</li>
+    <li><b>التصحيح:</b> تُعطى درجة واحدة لكل عبارة تُجاب بالإجابة الصحيحة (العبارات الموجبة: تنطبق، والعبارات السالبة: لا تنطبق). ثم يُضرب مجموع الدرجات الخام في 4 للحصول على الدرجة الكلية من 100.</li>
+    <li><b>مستويات تقدير الذات:</b> منخفضة من 20 إلى 40، ومتوسطة من 40 إلى 60، ومرتفعة من 60 إلى 80 (والدرجات خارج هذه المدى تُصنف ضمن أقرب مستوى).</li>
+   </ul>
+  </div>
+  <div class="acts"><button class="btn bo" onclick="demo()">تعبئة تجريبية</button><button class="btn bg" onclick="newCase()">حالة جديدة</button><button class="btn bp" onclick="goStep(2)">التالي ←</button></div>
+ </section>`;
+}
+function viewItems(){
+ const id=S.idx+1,cur=S.ans[id];
+ const grid=ITEMS.map((_,i)=>`<button class="gi ${S.ans[i+1]!==undefined?'ans':''} ${i===S.idx?'cur':''}" onclick="goItem(${i})">${i+1}</button>`).join('');
+ return `<section class="card">
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><span class="num">العبارة ${id} من 25</span><span class="num">مُجاب ${answered()} / 25</span></div>
+  <div class="prog"><i style="width:${answered()/25*100}%"></i></div>
+  <div class="qtext">${id}. ${ITEMS[S.idx]}</div>
+  <div class="opts">
+   <button class="op ${cur===1?'on':''}" onclick="setAns(1)">تنطبق</button>
+   <button class="op ${cur===0?'on':''}" onclick="setAns(0)">لا تنطبق</button>
+  </div>
+  <div class="acts"><button class="btn bg" onclick="goItem(${S.idx-1})" ${S.idx===0?'disabled':''}>→ السابق</button><button class="btn bp" onclick="goItem(${S.idx+1})" ${S.idx>=24?'disabled':''}>التالي ←</button></div>
+  <div class="grid25">${grid}</div>
+  <div class="note">تُعطى درجة لكل إجابة صحيحة، والعبارات الموجبة صحيحها «تنطبق»، والسالبة صحيحها «لا تنطبق». ${answered()===25?'<b>تمت الإجابة على جميع العبارات.</b> <button class="btn bp" style="min-height:36px;padding:4px 12px;margin-right:8px" onclick="goStep(3)">عرض التقرير</button>':''}</div>
+ </section>`;
+}
+function goItem(i){if(i<0||i>24)return;S.idx=i;render();}
+function setAns(v){S.ans[S.idx+1]=v;render();if(S.idx<24)setTimeout(()=>{S.idx++;render();},120);}
+
+function genTexts(){
+ const raw=rawCorrect(),sc=score(),lv=levelOf(sc),i=S.info,g=i.gender==='أنثى'?'الفرد':'الفرد';
+ const posOk=POS.filter(id=>correct(id)===1).length, negOk=(25-POS.length)-(POS.length?0:0);
+ const negIds=ITEMS.map((_,k)=>k+1).filter(id=>!isPos(id));
+ const negOkCount=negIds.filter(id=>correct(id)===1).length;
+ const weakPos=POS.filter(id=>correct(id)===0), weakNeg=negIds.filter(id=>correct(id)===0);
+ S.txt.d=`بيانات الحالة: ${i.name||'غير مسجل'}${ageTxt()?'، العمر '+ageTxt():''}${i.gender?'، '+i.gender:''}، تاريخ التطبيق ${i.date}${i.examiner?'، الفاحص: '+i.examiner:''}.
+
+النتيجة: بلغ مجموع الإجابات الصحيحة ${raw} من 25، والدرجة الكلية ${sc} من 100، وتُصنف ضمن مستوى تقدير ذات "${lv.l}".
+
+التحليل:
+- العبارات الموجبة التي أجاب عنها الفرد بالإجابة الصحيحة (تنطبق): ${posOk} من ${POS.length}.
+- العبارات السالبة التي أجاب عنها الفرد بالإجابة الصحيحة (لا تنطبق): ${negOkCount} من ${negIds.length}.
+- العبارات التي جاءت إجابتها غير متوافقة مع المفتاح (موجبة): ${weakPos.length?weakPos.map(id=>id+' ('+ITEMS[id-1]+')').join('، '):'لا يوجد'}.
+- العبارات التي جاءت إجابتها غير متوافقة مع المفتاح (سالبة): ${weakNeg.length?weakNeg.map(id=>id+' ('+ITEMS[id-1]+')').join('، '):'لا يوجد'}.
+
+التفسير: ${lv.t}`;
+ S.txt.r=lv.r.map((x,k)=>(k+1)+'. '+x).join('\n');
+ S.edited=false;
+}
+function viewReport(){
+ const raw=rawCorrect(),sc=score(),lv=levelOf(sc),i=S.info;
+ if(!S.edited)genTexts();
+ const rows=ITEMS.map((t,k)=>{const id=k+1,c=correct(id),a=S.ans[id];return `<tr><td>${id}</td><td class='t'>${t}</td><td>${isPos(id)?'موجبة':'سالبة'}</td><td>${a===1?'تنطبق':a===0?'لا تنطبق':'-'}</td><td>${c===1?'✓':c===0?'✗':'-'}</td></tr>`;}).join('');
+ const pos=sc/100*100;
+ return `<section class="card" id="report">
+  <div class="rpt-head">
+   <div><div class="rpt-title">تقرير مقياس كوبر سميث لتقدير الذات</div><div class="rpt-sub">Coopersmith Self-Esteem Inventory - تقرير فردي</div></div>
+   <div class="rpt-sub" style="text-align:left">تاريخ التقرير: ${today()}</div>
+  </div>
+  <table style="margin-bottom:12px"><tr><th>الاسم</th><td>${esc(i.name)||'-'}</td><th>العمر</th><td>${ageTxt()||'-'}</td></tr>
+   <tr><th>الجنس</th><td>${i.gender||'-'}</td><th>تاريخ التطبيق</th><td>${i.date}</td></tr>
+   <tr><th>طريقة التطبيق</th><td>${i.method}</td><th>الفاحص</th><td>${esc(i.examiner)||'-'}</td></tr>
+   <tr><th>مكان التطبيق</th><td colspan='3'>${esc(i.place)||'-'}</td></tr></table>
+  <div class="kpis">
+   <div class="kpi"><b>${raw} / 25</b><span>الإجابات الصحيحة (الدرجة الخام)</span></div>
+   <div class="kpi"><b>${sc} / 100</b><span>الدرجة الكلية (الخام × 4)</span></div>
+   <div class="kpi"><span class="lvl ${lv.c}">${lv.l}</span><span>مستوى تقدير الذات</span></div>
+  </div>
+  <h2>موقع الدرجة على المقياس</h2>
+  <svg viewBox='0 0 600 70' width='100%' role='img' aria-label='مستويات تقدير الذات'>
+   <rect x='20' y='20' width='160' height='20' fill='#FECACA'/><rect x='180' y='20' width='160' height='20' fill='#FDE68A'/><rect x='340' y='20' width='160' height='20' fill='#BBF7D0'/>
+   <text x='100' y='14' text-anchor='middle' font-size='11' fill='#334155'>منخفضة (20-40)</text>
+   <text x='260' y='14' text-anchor='middle' font-size='11' fill='#334155'>متوسطة (40-60)</text>
+   <text x='420' y='14' text-anchor='middle' font-size='11' fill='#334155'>مرتفعة (60-80)</text>
+   <text x='20' y='58' font-size='10' fill='#64748B'>0</text><text x='580' y='58' text-anchor='end' font-size='10' fill='#64748B'>100</text>
+   <line x1='${20+Math.min(100,Math.max(0,sc))/100*560}' y1='12' x2='${20+Math.min(100,Math.max(0,sc))/100*560}' y2='44' stroke='#0F172A' stroke-width='3'/>
+   <text x='${20+Math.min(100,Math.max(0,sc))/100*560}' y='62' text-anchor='middle' font-size='12' font-weight='700' fill='#0F172A'>${sc}</text>
+  </svg>
+  <h2 style="margin-top:14px">التقرير الوصفي</h2>
+  <textarea class="f" rows="14" oninput="S.txt.d=this.value;S.edited=true">${esc(S.txt.d)}</textarea>
+  <h2 style="margin-top:12px">التوصيات</h2>
+  <textarea class="f" rows="5" oninput="S.txt.r=this.value;S.edited=true">${esc(S.txt.r)}</textarea>
+  <h2 style="margin-top:16px">تفصيل الإجابات على العبارات</h2>
+  <div style="overflow-x:auto"><table><tr><th>م</th><th>العبارة</th><th>النوع</th><th>الإجابة</th><th>الصحة</th></tr>${rows}</table></div>
+  <div class="note warn">هذا التقرير أداة مساعدة لتقدير الذات، ويُعتمد التفسير النهائي من الفاحص أو الأخصائي المختص مع مراعاة الظروف الفردية والسياق.</div>
+  <div class="sig"><div>توقيع الفاحص</div><div>الختم</div><div>التاريخ: ${today()}</div></div>
+  <div class="foot">مقياس كوبر سميث لتقدير الذات • تقرير فردي • ${today()}</div>
+  <div class="acts no-print"><button class="btn bo" onclick="regen()">↻ إعادة توليد النصوص</button><button class="btn bg" onclick="saveCase()">حفظ الحالة</button><button class="btn bp" onclick="window.print()">طباعة التقرير</button></div>
+ </section>`;
+}
+function regen(){S.edited=false;genTexts();render();toast('تم توليد النصوص من جديد');}
+
+function getCases(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return[]}}
+function saveCase(){
+ const l=getCases();
+ l.unshift({id:Date.now(),info:{...S.info},ans:{...S.ans},txt:{...S.txt},score:score()});
+ localStorage.setItem(KEY,JSON.stringify(l));toast('تم حفظ الحالة');renderSteps();
+}
+function openSaved(){
+ const l=getCases();
+ $('savedList').innerHTML=l.length?l.map(c=>`<div class="saved"><div style="font-weight:700">${esc(c.info.name)||'بدون اسم'}</div><div style="font-size:12px;color:var(--mut);margin-bottom:8px">${c.info.date} • الدرجة ${c.score} من 100</div><div class="acts" style="margin-top:0"><button class="btn bp" style="min-height:36px" onclick="loadCase(${c.id})">استرجاع</button><button class="btn bo" style="min-height:36px;color:var(--sv);border-color:var(--sv)" onclick="delCase(${c.id})">حذف</button></div></div>`).join(''):'<div style="text-align:center;padding:24px;color:var(--mut);font-weight:700">لا توجد حالات محفوظة</div>';
+ $('savedModal').classList.remove('hidden');
+}
+function closeSaved(){$('savedModal').classList.add('hidden');}
+function loadCase(id){const c=getCases().find(x=>x.id===id);if(!c)return;S.info={...c.info};S.ans={...c.ans};S.txt={...c.txt};S.edited=true;closeSaved();S.step=3;render();toast('تم استرجاع الحالة');}
+function delCase(id){localStorage.setItem(KEY,JSON.stringify(getCases().filter(x=>x.id!==id)));openSaved();renderSteps();toast('تم حذف الحالة');}
+
+function demo(){
+ S.info={name:'حالة تجريبية',dob:'2008-09-14',date:today(),gender:'ذكر',examiner:'الفاحص',method:'فردي',place:'عيادة تجريبية'};
+ S.ans={};
+ for(let id=1;id<=25;id++){const pos=isPos(id);const right=Math.random()<.68;S.ans[id]=right?(pos?1:0):(pos?0:1);}
+ S.edited=false;S.step=3;render();toast('تمت التعبئة التجريبية للمعاينة');
+}
+function newCase(){S.info={name:'',dob:'',date:today(),gender:'',examiner:'',method:'فردي',place:''};S.ans={};S.txt={d:'',r:''};S.edited=false;S.idx=0;S.step=1;render();toast('تم بدء حالة جديدة');}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',1800);}
+render();
+</script>
+</body>
+</html>
